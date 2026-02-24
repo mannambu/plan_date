@@ -1,0 +1,191 @@
+/* --- Cập nhật phần body --- */
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #ffe6e6;
+    color: #5a3e3e;
+    text-align: center;
+    padding: 50px 20px 180px 20px; 
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative; 
+    box-sizing: border-box;
+}
+
+/* --- Thêm mới: Phần Hello Kitty ở dưới đáy --- */
+body::after {
+    content: "";
+    background-image: url('giphy.gif');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    bottom: 10px; 
+    left: 50%;
+    transform: translateX(-50%); 
+    z-index: -1; 
+    opacity: 0.9; 
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    z-index: 1; 
+}
+
+h1 {
+    color: #ff6b81;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+button {
+    background-color: #ff6b81;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+}
+
+button:hover {
+    background-color: #ff4757;
+    transform: scale(1.05);
+}
+
+#plan {
+    display: none;
+    margin-top: 30px;
+    text-align: left;
+    animation: fadeIn 1s;
+}
+
+.timeline-item {
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: #fff0f3;
+    border-left: 5px solid #ff6b81;
+    border-radius: 5px;
+    transition: all 0.3s ease; 
+    cursor: pointer; 
+    overflow: hidden;
+}
+
+.timeline-item:hover {
+    transform: scale(1.02);
+    background-color: #ffe0e6;
+    box-shadow: 0 4px 10px rgba(255, 107, 129, 0.2);
+}
+
+.details {
+    display: none; 
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #ff9eaa;
+    color: #d63031;
+    font-style: italic;
+    font-size: 0.95em;
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+.timeline-item:hover .details {
+    display: block;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- CSS CHO Ô NHẬP MẬT KHẨU --- */
+#password-input {
+    padding: 12px;
+    font-size: 1.1em;
+    border: 2px solid #ffb6c1;
+    border-radius: 10px;
+    outline: none;
+    width: 80%;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+}
+
+#password-input:focus {
+    border-color: #ff6b81;
+    box-shadow: 0 0 8px rgba(255, 107, 129, 0.3);
+}
+
+/* Thêm hiệu ứng nhấp nháy con trỏ cho đoạn text gõ chữ */
+#typewriter-text::after {
+    content: '|';
+    animation: blink 0.7s infinite;
+    color: #ff6b81;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Thùng chứa các trái tim */
+.bg-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2; 
+    pointer-events: none; 
+}
+
+/* Hình dáng trái tim */
+.heart {
+    position: absolute;
+    bottom: -50px; 
+    width: 30px;
+    height: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffabb9'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.6; 
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(45deg) scale(1);
+        opacity: 0; 
+    }
+}

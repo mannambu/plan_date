@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điều bất ngờ dành cho em ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    /* Ép toàn bộ body vừa đúng 1 màn hình */
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100vh; /* Cao đúng 100% màn hình hiển thị */
+        width: 100vw;
+        overflow: hidden; /* Tắt thanh cuộn của toàn trang để Kitty không bị đẩy xuống */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* NẾU HELLO KITTY LÀ BACKGROUND TRONG BODY THÌ THÊM DÒNG NÀY: */
+        background-position: center bottom; /* Neo ảnh ở chính giữa cạnh dưới */
+        background-size: cover; /* Hoặc dùng 'contain' để không bị cắt ảnh */
+    }
+
+    /* Giới hạn chiều cao của khung nội dung */
+    .container {
+        max-height: 85vh; /* Khung chỉ chiếm tối đa 85% chiều cao màn hình */
+        overflow-y: auto; /* Nếu lịch trình dài quá thì sẽ cuộn bên trong khung này */
+        width: 90%;
+        max-width: 500px; /* Độ rộng vừa phải cho điện thoại */
+        
+        /* Thêm tí style cho đẹp nếu file CSS của bạn chưa có */
+        background: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        z-index: 10;
+        position: relative;
+    }
+
+    /* Ẩn thanh cuộn bên trong container cho thẩm mỹ (tùy chọn) */
+    .container::-webkit-scrollbar {
+        width: 5px;
+    }
+    .container::-webkit-scrollbar-thumb {
+        background: #ff6b81;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+    <div class="bg-hearts">
+        <div class="heart" style="left: 10%; animation-duration: 15s; animation-delay: 0s;"></div>
+        <div class="heart" style="left: 30%; animation-duration: 18s; animation-delay: 2s;"></div>
+        <div class="heart" style="left: 50%; animation-duration: 12s; animation-delay: 4s; transform: scale(0.8);"></div>
+        <div class="heart" style="left: 70%; animation-duration: 16s; animation-delay: 1s;"></div>
+        <div class="heart" style="left: 90%; animation-duration: 14s; animation-delay: 3s; transform: scale(1.2);"></div>
+    </div>
+
+    <div id="lock-screen" class="container">
+        <h1>Giỏi thì qua cửa này đi rồi biết bên trong có gì </h1>
+        <p>Mật khẩu để mở là: Ai là cô gái xinh đẹp nhất thế giới?</p>
+        <input type="text" id="password-input" placeholder="Nhập đáp án vào đây...">
+        <button onclick="checkPassword()">Mở Khóa</button>
+        <p id="error-msg" style="color: red; display: none; margin-top: 10px; font-weight: bold;">Sai rồi, con gà !!!!!!</p>
+    </div>
+
+    <div id="main-content" class="container" style="display: none;">
+        
+        <h1>Con gà thành công rồi à :))) thế thì phải thưởng cho 1 buổi đi chơi thôi! </h1>
+        
+        <p id="typewriter-text"></p>
+        
+        <button id="revealBtn" onclick="revealPlan()" style="display: none; margin-top: 20px;">Mi chỉ có 1 lựa chọn là đồng ý thôi ❤️</button>
+
+        <div id="plan">
+            <h2>Lịch trình hẹn hò của chúng ta:</h2>
+            
+            <div class="timeline-item">
+                <span class="time">19:00</span> - Đón người Tây Ninh đi qua quán :>
+                <div class="details">✨ Dresscode: Huyền Trân mặc cái đầm lụa kia thì hết nước chấm &#x1F924 muhehehehehehehe.</div>
+            </div>
+            
+            <div class="timeline-item">
+                <span class="time">19:15</span> - Ăn tối tại 4P's Lê Đại Hành.
+                <div class="details">📍 Địa chỉ: Tòa nhà The Emporium.</div>
+            </div>
+            
+            <div class="timeline-item">
+                <span class="time">20:45</span> - Đi dạo phố, chụp ảnh kỉ niệm.
+                <div class="details">📸 Địa điểm: Fairy Film Photobooth - Hào Lý muốn lưu lại khoảnh khắc xinh đẹp nhất của người đặc biệt của Hào Lý.</div>
+            </div>
+            
+            <div class="timeline-item">
+                <span class="time">22:00</span> - Đưa em bé về nhà an toàn.
+                <div class="details">❤️ Cảm ơn người đẹp vì đã đồng ý đi date cùng Hào Lý!</div>
+            </div>
+
+            <button onclick="showThankYou()" style="margin-top: 30px; background-color: #ff4757; width: 100%;">Huyền Trân đồng ý đi date cùng Hào Lý! 💕</button>
+        </div>
+    </div>
+
+    <div id="thank-you-screen" class="container" style="display: none; text-align: center;">
+        <h1 style="font-size: 2.5em; margin-bottom: 20px;">Nói chứ củm cảm ơn nhiều lắm đóaaaa &#x1F4A2</h1>
+        <p style="font-size: 1.3em;">Và cũng rất vui vì Huyền Trân cho Hào Lý cơ hội này.</p>
+        <p style="font-size: 1.3em;">Hãy chuẩn bị một tinh thần thật đẹp để đi chơi với ta nhé. Hẹn gặp công chúa vào lúc 19:00 ngày 28/2/2026!</p>
+        <p style="font-size: 2em; color: #ff6b81; font-weight: bold; margin-top: 30px; animation: fadeIn 2s;">Hào nhớ mi ❤️</p>
+    </div>
+
+    <script>
+        const correctPasswords = ["em", "em bé", "tên_người_yêu_bạn"]; 
+        const textToType = "Thật ra thì Hào Lý đã lên kế hoạch buổi date xong hết rồi. Giờ chỉ còn đợi người quan trọng của Hào Lý đồng ý đi chơi cùng thôi :)))";
+        let charIndex = 0;
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.toLowerCase().trim();
+            const errorMsg = document.getElementById('error-msg');
+            
+            const isCorrect = correctPasswords.some(pw => input.includes(pw));
+
+            if (isCorrect) {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                startTypewriter(); 
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function startTypewriter() {
+            const speed = 60; 
+            const target = document.getElementById("typewriter-text");
+            
+            function typeWriter() {
+                if (charIndex < textToType.length) {
+                    target.innerHTML += textToType.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    document.getElementById('revealBtn').style.display = 'inline-block';
+                }
+            }
+            setTimeout(typeWriter, 500); 
+        }
+
+        function revealPlan() {
+            document.getElementById('plan').style.display = 'block';
+            document.getElementById('revealBtn').style.display = 'none';
+        }
+
+        function showThankYou() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('thank-you-screen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
